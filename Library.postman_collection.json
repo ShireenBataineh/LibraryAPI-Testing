@@ -1,0 +1,224 @@
+{
+	"info": {
+		"_postman_id": "096b0543-9751-4b54-b7fb-9e835405b564",
+		"name": "Library",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50075379",
+		"_collection_link": "https://batainehshereen1-2284136.postman.co/workspace/batainehshereen1's-Workspace~0136578b-934e-472a-856d-c20d36cf1e64/collection/50075379-096b0543-9751-4b54-b7fb-9e835405b564?action=share&source=collection_link&creator=50075379"
+	},
+	"item": [
+		{
+			"name": "add new book",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let color=pm.variables.replaceIn('{{$randomColor}}') \r",
+							"let month=pm.variables.replaceIn('{{$randomMonth}}')\r",
+							"pm.collectionVariables.set(\"dynamicName\", color+\" \"+month);\r",
+							"\r",
+							"let isbn=pm.variables.replaceIn('{{$randomInt}}')\r",
+							"pm.collectionVariables.set(\"dynamicIsbn\",isbn);\r",
+							"\r",
+							"let aisle=pm.variables.replaceIn('{{$randomInt}}')\r",
+							"pm.collectionVariables.set(\"dynamicAisle\",aisle);\r",
+							"\r",
+							"let author=pm.variables.replaceIn('{{$randomFullName}}')\r",
+							"pm.collectionVariables.set(\"dynamicAuthor\",author);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let responseData=pm.response.json();\r",
+							"let responseID=responseData.ID;\r",
+							"pm.collectionVariables.set(\"dynamicID\",responseID);\r",
+							"\r",
+							"pm.test(\"Check if the book is added\", function () {\r",
+							"    pm.expect(responseData.Msg).to.eql(\"successfully added\")\r",
+							"    pm.response.to.have.status(200)\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\":\"{{dynamicName}}\",\r\n    \"isbn\":\"{{dynamicIsbn}}\",\r\n    \"aisle\":\"{{dynamicAisle}}\",\r\n    \"author\":\"{{dynamicAuthor}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/Addbook.php",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"Addbook.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "retrieveBook",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let responseData=pm.response.json();\r",
+							"pm.test(\"Check if the status is successful\", function () {\r",
+							"    pm.response.to.have.status(200)\r",
+							"    pm.expect(responseData[0].book_name).to.exist;\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/GetBook.php?ID={{dynamicID}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"GetBook.php"
+					],
+					"query": [
+						{
+							"key": "ID",
+							"value": "{{dynamicID}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deleteBook",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let responseData=pm.response.json();\r",
+							"pm.test(\"Check if the book is deleted\", function () {\r",
+							"    pm.expect(responseData.msg).to.eql(\"book is successfully deleted\")\r",
+							"    pm.response.to.have.status(200)\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"ID\":\"{{dynamicID}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/DeleteBook.php",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"DeleteBook.php"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": ""
+		},
+		{
+			"key": "dynamicName",
+			"value": ""
+		},
+		{
+			"key": "dynamicIsbn",
+			"value": ""
+		},
+		{
+			"key": "dynamicAisle",
+			"value": ""
+		},
+		{
+			"key": "dynamicAuthor",
+			"value": ""
+		},
+		{
+			"key": "dynamicID",
+			"value": ""
+		}
+	]
+}
